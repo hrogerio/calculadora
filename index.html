@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de IMC Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+
+      <div class="card-header">
+        <div class="logo-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Calculadora de IMC</h1>
+          <p class="subtitle">Índice de Massa Corporal</p>
+        </div>
+      </div>
+
+      <div class="unit-selector">
+        <button class="unit-btn active" data-unit="cm">cm</button>
+        <button class="unit-btn" data-unit="m">m</button>
+        <button class="unit-btn" data-unit="ft">ft/in</button>
+      </div>
+
+      <div class="inputs-grid">
+        <div class="input-group">
+          <label for="altura">Altura</label>
+          <div class="input-wrap">
+            <input type="number" id="altura" placeholder="175" step="0.1" autocomplete="off">
+            <span class="unit-badge" id="unit-label">cm</span>
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="peso">Peso</label>
+          <div class="input-wrap">
+            <input type="number" id="peso" placeholder="70.0" step="0.1" autocomplete="off">
+            <span class="unit-badge">kg</span>
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="idade">Idade</label>
+          <div class="input-wrap">
+            <input type="number" id="idade" placeholder="25" step="1" autocomplete="off">
+            <span class="unit-badge">anos</span>
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="sexo">Sexo</label>
+          <div class="input-wrap select-wrap">
+            <select id="sexo">
+              <option value="m">Masculino</option>
+              <option value="f">Feminino</option>
+            </select>
+            <svg class="select-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none">
+              <path d="M7 10l5 5 5-5H7z" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <button class="calc-btn" id="btnCalcular">
+        <span>Calcular IMC</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <div class="result-section" id="result-section">
+        <div class="gauge-section">
+          <svg id="gauge-svg" viewBox="0 0 300 170" width="100%" style="max-height:170px;display:block;"></svg>
+          <div class="imc-display">
+            <div class="imc-number" id="imc-val">--</div>
+            <div class="imc-category" id="imc-cat">--</div>
+            <div class="imc-advice" id="imc-diff"></div>
+          </div>
+        </div>
+
+        <div class="legend" id="legend"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
